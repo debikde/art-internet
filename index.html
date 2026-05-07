@@ -1,0 +1,202 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Офлайн-версия интернета</title>
+  <meta name="description" content="Цифровой слой листовки: сайт, который загружается, сомневается и иногда вспоминает, что бумага уже всё сказала." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="page-shell">
+  <section class="flyer" aria-live="polite">
+    <header class="topbar">
+      <div class="topbar-meta">
+        <span class="mono">Форма 001</span>
+        <span class="slash">/</span>
+        <span>Цифровой слой</span>
+        <span class="slash">/</span>
+        <span id="versionLabel">версия не обещана</span>
+      </div>
+
+      <div class="status-pill" id="connectionPill">
+        <span class="signal-icon" aria-hidden="true">⌁</span>
+        <span id="statusText">ONLINE?</span>
+        <span class="status-dot"></span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">Офлайн-версия интернета</p>
+      <h1 id="mainTitle">Загрузка цифрового слоя</h1>
+      <p class="subtitle" id="mainSubtitle">
+        Мы честно пытаемся открыть продолжение листовки. Бумага, конечно, уже справилась.
+      </p>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel main-panel" id="mainPanel">
+        <div class="browser-line" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <p class="browser-caption">окно, которое делает вид, что оно окно</p>
+        </div>
+
+        <div id="dynamicContent" class="dynamic-content"></div>
+      </article>
+
+<!--      <aside class="panel side-panel">-->
+<!--        <h2>Параметры доступа</h2>-->
+
+<!--        <dl class="specs">-->
+<!--          <div>-->
+<!--            <dt>Технология</dt>-->
+<!--            <dd id="technologySpec">ожидание</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>Подключение</dt>-->
+<!--            <dd id="connectionSpec">не уточняется</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>VPN</dt>-->
+<!--            <dd id="vpnSpec">по желанию тревоги</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>Источник питания</dt>-->
+<!--            <dd>пользователь</dd>-->
+<!--          </div>-->
+<!--        </dl>-->
+
+<!--        <div class="mini-card">-->
+<!--          <div class="mini-label">Бумажная версия</div>-->
+<!--          <div class="mini-value">200 OK</div>-->
+<!--          <p>-->
+<!--            Если сайт ведёт себя странно, значит листовка победила.-->
+<!--          </p>-->
+<!--        </div>-->
+<!--      </aside>-->
+    </section>
+
+    <section class="ticker-wrap" aria-label="служебные сообщения">
+      <div class="ticker" id="ticker"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>© 2026 Офлайн-версия интернета</strong><br />
+        Все права временно доступны. Последнее обновление: при печати.
+      </div>
+
+      <div>
+        Cookies не используются. Следы пальцев остаются на вашей совести.
+        Тревожность третьим лицам не передаётся.
+      </div>
+
+      <div>
+        Для возврата наверх переместите взгляд вверх.
+        Для закрытия страницы закройте вкладку внутри себя.
+      </div>
+    </footer>
+  </section>
+</main>
+
+<template id="tpl-loading">
+  <div class="loading-block">
+    <div class="loader" aria-hidden="true"></div>
+
+    <h2>Загрузка цифрового слоя…</h2>
+    <p id="loadingPhrase">Проверяем, может ли сайт быть тише бумаги.</p>
+
+    <div class="progress-shell" aria-hidden="true">
+      <div class="progress-bar"></div>
+    </div>
+
+    <p class="micro">
+      99% — не ошибка. Просто дальше начинается область художественного допущения.
+    </p>
+  </div>
+</template>
+
+<template id="tpl-news">
+  <div class="news-block">
+    <div class="label-row">
+      <span class="label">новость</span>
+      <span class="date" id="newsDate"></span>
+    </div>
+
+    <h2 id="newsTitle"></h2>
+    <p id="newsText"></p>
+
+    <p class="micro">
+      Источник: маленький отдел почти достоверных интерфейсов.
+    </p>
+  </div>
+</template>
+
+<template id="tpl-statement">
+  <div class="statement-block">
+    <p class="big-statement" id="statementText"></p>
+    <p class="micro">
+      Эта надпись появилась без регистрации, пуш-уведомлений и нормального повода.
+    </p>
+  </div>
+</template>
+
+<template id="tpl-flag">
+  <div class="flag-block">
+    <div class="flag-card" aria-label="три горизонтальные полосы: белая, синяя и красная">
+      <div class="flag stripe-white"></div>
+      <div class="flag stripe-blue"></div>
+      <div class="flag stripe-red"></div>
+    </div>
+
+    <h2>Система обнаружила знакомую цветовую комбинацию</h2>
+    <p id="flagText"></p>
+
+    <p class="micro">
+      Цвета не являются инструкцией.
+    </p>
+  </div>
+</template>
+
+<template id="tpl-serbia">
+  <div class="serbia-block">
+    <div class="route-map" aria-hidden="true">
+      <span>RU</span>
+      <i></i>
+      <span>RS</span>
+      <i></i>
+      <span>?</span>
+    </div>
+
+    <h2>Балканский режим доступа</h2>
+    <p id="serbiaText"></p>
+
+    <button class="absurd-button" type="button" id="serbiaBtn">
+      проверить дружелюбный роуминг
+    </button>
+
+    <p class="micro" id="serbiaResult">
+      Кнопка ничего не гарантирует. Она просто воспитанная.
+    </p>
+  </div>
+</template>
+
+<template id="tpl-error">
+  <div class="error-block">
+    <div class="error-code" id="errorCode">404</div>
+
+    <h2 id="errorTitle"></h2>
+    <p id="errorText"></p>
+
+    <button class="absurd-button" type="button" id="tryAgainBtn">
+      попробовать ещё раз
+    </button>
+  </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
